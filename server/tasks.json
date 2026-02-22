@@ -1,0 +1,15 @@
+{
+  "counter": 3,
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Do laundry",
+      "completed": true
+    },
+    {
+      "id": 2,
+      "title": "Read books",
+      "completed": false
+    }
+  ]
+}

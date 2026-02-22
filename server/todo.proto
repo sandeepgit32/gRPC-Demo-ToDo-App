@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package todo;
+
+// Service for managing todo tasks
+service TodoService {
+  // Adds a new task and returns the created task
+  rpc AddTask (AddTaskRequest) returns (TaskResponse);
+  // Returns a list of all tasks
+  rpc ListTasks (Empty) returns (TaskList);
+  // Marks a task as completed and returns the updated task
+  rpc CompleteTask (TaskId) returns (TaskResponse);
+}
+
+message Empty {}
+
+message Task {
+  int32 id = 1;
+  string title = 2;
+  bool completed = 3;
+}
+
+message AddTaskRequest {
+  string title = 1;
+}
+
+message TaskId {
+  int32 id = 1;
+}
+
+message TaskResponse {
+  string message = 1;
+  Task task = 2;
+}
+
+message TaskList {
+  repeated Task tasks = 1;
+}
